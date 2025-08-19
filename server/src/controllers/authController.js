@@ -39,7 +39,7 @@ exports.createAccessCode = async (req, res) => {
     await saveAccessCode(phoneNumber, code);
 
     // Send the access code via SMS and save it in the database
-    // await sendSMS(phoneNumber, `Your access code is: ${code}`);
+    await sendSMS(phoneNumber, `Your access code is: ${code}`);
 
     res.json({ message: "Access code sent via SMS" });
   } catch (error) {
